@@ -1,0 +1,10 @@
+/* You can add global styles to this file, and also import other style files */
+body{
+  background: linear-gradient(
+  135deg,
+  #facc15 0%,
+  #9333ea 20%,
+  #9330ea 65%,
+  #facc15 100%
+);
+}

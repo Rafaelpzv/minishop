@@ -1,0 +1,28 @@
+<section class="detalhe">
+  <a class="voltar" routerLink="/produtos">← Voltar aos Produtos</a>
+
+  <div *ngIf="!produto" class="nao-encontrado">
+    Produto não encontrado.
+  </div>
+
+  <div *ngIf="produto" class="card-detalhe">
+    <div class="detalhe-header">
+      <span class="id-tag">#{{ produto.id }}</span>
+      <span class="estoque-tag" [ngClass]="produto.emEstoque ? 'em-estoque' : 'sem-estoque'">
+        {{ produto.emEstoque ? 'Em estoque' : 'Esgotado' }}
+      </span>
+    </div>
+
+    <h1>{{ produto.nome }}</h1>
+    <p class="descricao">{{ produto.descricao }}</p>
+    <p class="preco">{{ produto.preco | currency:'BRL':'symbol':'1.2-2' }}</p>
+
+    <button
+      class="btn-comprar"
+      [disabled]="!produto.emEstoque"
+      [ngStyle]="{ background: produto.emEstoque ? '
+      #f0a500' : '#3a3a4a', cursor: produto.emEstoque ? 'pointer' : 'not-allowed', color: produto.emEstoque ? '' : '#606070' }">
+      {{ produto.emEstoque ? '🛒 Adicionar ao Carrinho' : 'Indisponível' }}
+    </button>
+  </div>
+</section>

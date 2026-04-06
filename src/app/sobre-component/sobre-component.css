@@ -1,0 +1,16 @@
+.sobre h1 { font-size: 2rem; margin-bottom: 2rem; }
+
+.card-sobre {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2.5rem;
+  max-width: 680px;
+  display: flex; flex-direction: column; gap: 1.2rem;
+}
+
+.card-sobre p { color: var(--muted); line-height: 1.8; font-size: 1rem; }
+.card-sobre strong { color: var(--text); }
+
+hr { border: none; border-top: 1px solid var(--border); }
+
+.dev-info { display: flex; flex-direction: column; gap: .5rem; }
+.dev-info h2 { font-size: 1.1rem; color: var(--accent); margin-bottom: .25rem; }

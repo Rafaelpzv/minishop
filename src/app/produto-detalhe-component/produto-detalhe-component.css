@@ -1,0 +1,38 @@
+.detalhe { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.voltar {
+  color: var(--muted); text-decoration: none; font-size: .9rem;
+  transition: color .2s;
+}
+.voltar:hover { color: var(--text); }
+
+.nao-encontrado { color: var(--muted); text-align: center; padding: 4rem; }
+
+.card-detalhe {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2.5rem;
+  max-width: 600px;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+.detalhe-header { display: flex; gap: 1rem; align-items: center; }
+
+.id-tag { font-size: .8rem; color: var(--muted); }
+
+.estoque-tag {
+  font-size: .72rem; font-weight: 700; padding: 3px 12px;
+  border-radius: 999px; text-transform: uppercase; letter-spacing: .05em;
+}
+.em-estoque  { background: #1a3a2a; color: #4ade80; }
+.sem-estoque { background: #3a1a1a; color: #f87171; }
+
+.card-detalhe h1 { font-size: 1.8rem; font-weight: 700; }
+.descricao { color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.preco { font-size: 2rem; font-weight: 700; color: var(--accent); }
+
+.btn-comprar {
+  padding: .8rem 2rem; border-radius: 8px; border: none;
+  background: var(--accent); color: #0f0f13; font-weight: 700; font-size: 1rem;
+  align-self: flex-start; transition: opacity .2s;
+}
+.btn-comprar:not([disabled]):hover { opacity: .85; }

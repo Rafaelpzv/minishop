@@ -1,0 +1,36 @@
+<section class="produtos-page">
+<h1>
+  Produtos
+  ({{ produtos.filter(p => p.emEstoque).length }} disponíveis -
+   {{ produtos.filter(p => !p.emEstoque).length }} esgotados)
+</h1>
+
+  <p *ngIf="produtos.length === 0" class="vazio">
+    Nenhum produto disponível no momento.
+  </p>
+
+  <ul *ngIf="produtos.length > 0" class="grade">
+    <li *ngFor="let p of produtos" class="card" (click) = "irParaDetalhe(p.id)">
+      <div class="card-top">
+        <span class="id-tag">#{{ p.id }}</span>
+        <span class="estoque-tag" [ngClass]="p.emEstoque ? 'em-estoque' : 'sem-estoque'">
+          {{ p.emEstoque ? 'Em estoque' : 'Esgotado' }}
+        </span>
+      </div>
+      <h2>{{ p.nome }}</h2>
+      <p class="descricao">{{ p.descricao }}</p>
+      <p class="preco">{{ p.preco | currency:'BRL':'symbol':'1.2-2' }}</p>
+      <button
+        class="btn-comprar"
+        [disabled]="!p.emEstoque"
+        [ngStyle]="{
+          'background':  p.emEstoque ? '#f0a500' : '#3a3a4a',
+          'color':       p.emEstoque ? '#0f0f13' : '#606070',
+          'cursor':      p.emEstoque ? 'pointer'  : 'not-allowed'
+        }"
+        (click)="irParaDetalhe(p.id)">
+        {{ p.emEstoque ? 'Comprar' : 'Indisponível' }}
+      </button>
+    </li>
+  </ul>
+</section>

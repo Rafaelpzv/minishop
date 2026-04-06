@@ -1,0 +1,21 @@
+<section class="home">
+
+  <div *ngIf="showBanner" class="banner">
+    <div class="banner-tag">Oferta Especial</div>
+    <h2>Até <span>40% OFF</span> em toda a loja</h2>
+    <p>Aproveite as promoções por tempo limitado. Frete grátis acima de R$ 150.</p>
+  </div>
+
+  <div class="banner-toggle">
+    <button class="btn-toggle" (click)="toggleBanner()">
+      {{ showBanner ? '🙈 Ocultar Banner' : '👀 Mostrar Banner' }}
+    </button>
+  </div>
+
+  <div class="hero">
+    <h1>Bem-vindo ao <em>MiniShop</em></h1>
+    <p>Encontre os melhores produtos com preços incríveis.</p>
+    <a class="btn-cta" routerLink="/produtos">Ver Produtos →</a>
+  </div>
+
+</section>
